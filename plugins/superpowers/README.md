@@ -24,6 +24,10 @@ is a snapshot, not a live link.
   `.agents/`, `.pi/` — parallel manifests letting the same plugin load under
   Cursor, Claude, Codex, OpenCode, generic agents, and pi.
 - `tests/` — upstream test suites per harness.
+- Root-level upstream tooling and metadata: `package.json`, `LICENSE`,
+  per-harness `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`, `scripts/`, `assets/`,
+  `.github/`, plus other upstream files (e.g. `CODE_OF_CONDUCT.md`,
+  `RELEASE-NOTES.md`, `.pre-commit-config.yaml`).
 
 ## Relationship to octo-skills skills
 

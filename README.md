@@ -51,6 +51,7 @@ octo-skills/
 ├── lib/
 │   └── deploy.js        # Symlink skills into local CLI config dirs
 ├── package.json         # CLI manifest (`bin: octo-skills`)
+├── docs/                # Design docs and implementation plans
 ├── plugins/             # Vendored engine plugins (upstream snapshots)
 │   └── superpowers/     # superpowers plugin snapshot + localized README
 ├── test/
