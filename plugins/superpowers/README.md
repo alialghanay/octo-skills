@@ -20,8 +20,9 @@ is a snapshot, not a live link.
 - `hooks/` — session-start hook scripts that inject skill-usage instructions.
 - `docs/` — harness porting guides and per-platform READMEs
   (`README.kimi.md`, `README.opencode.md`, `porting-to-a-new-harness.md`).
-- `.cursor-plugin/`, `.opencode/`, `.agents/` — parallel manifests letting the
-  same plugin load under Cursor, OpenCode, and generic agents.
+- `.cursor-plugin/`, `.claude-plugin/`, `.codex-plugin/`, `.opencode/`,
+  `.agents/`, `.pi/` — parallel manifests letting the same plugin load under
+  Cursor, Claude, Codex, OpenCode, generic agents, and pi.
 - `tests/` — upstream test suites per harness.
 
 ## Relationship to octo-skills skills
@@ -34,6 +35,7 @@ copies are what `octo-skills deploy` links into CLI configs.
 ## Refreshing the snapshot
 
 ```bash
-rsync -a --delete --exclude .git ~/.kimi-code/plugins/managed/superpowers/ plugins/superpowers/
+rsync -a --delete --exclude .git --exclude .DS_Store --exclude __pycache__ ~/.kimi-code/plugins/managed/superpowers/ plugins/superpowers/
+mv plugins/superpowers/README.md plugins/superpowers/UPSTREAM-README.md
 git checkout plugins/superpowers/README.md  # restore localized README
 ```

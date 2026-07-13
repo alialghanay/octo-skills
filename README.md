@@ -12,14 +12,29 @@ octo-skills deploy
 
 `octo-skills deploy` symlinks every skill in `skills/` into the supported CLI config directories (backing up any existing real directory to `<name>.bak`). Once published or referenced by git URL, `npx octo-skills deploy` / `npx github:alialghanay/octo-skills deploy` runs the same command with no install step.
 
-## Skills catalog
+## Catalog
+
+### Core Skills
 
 | Skill | Purpose | Compatibility |
 |---|---|---|
-| [document-project-architecture](skills/document-project-architecture/SKILL.md) | Generate structured, GitHub-renderable technical documentation for a codebase (hub-and-spoke docs: architecture, patterns, features, CI secrets). Read-only on source. | Kimi CLI · Claude · OpenCode |
-| [grill-me](skills/grill-me/SKILL.md) | Interview the user relentlessly about a plan or design until every branch of the decision tree is resolved. | Kimi CLI · Claude · OpenCode |
-| [improve](skills/improve/SKILL.md) | Senior-advisor codebase audit producing prioritized, self-contained implementation plans for other agents to execute. Strictly read-only. | Kimi CLI · Claude · OpenCode |
+| [document-project-architecture](skills/document-project-architecture/SKILL.md) | Generate structured, GitHub-renderable technical documentation for a codebase. Read-only on source. | Kimi CLI · Claude · OpenCode |
+| [improve](skills/improve/SKILL.md) | Senior-advisor codebase audit producing prioritized, self-contained implementation plans. Strictly read-only. | Kimi CLI · Claude · OpenCode |
 | [tasks-init](skills/tasks-init/SKILL.md) | Initialize a `tasks/` directory with README.md, master TASKS.md, and today's daily log. | Kimi CLI · Claude · OpenCode |
+| [ui-ux-pro-max](skills/ui-ux-pro-max/SKILL.md) | UI/UX design intelligence: 50+ styles, palettes, font pairings, UX guidelines, chart types across 10 stacks. Ships with scripts + data. | Kimi CLI · Claude · OpenCode |
+
+### Custom Workflows
+
+| Skill | Purpose | Compatibility |
+|---|---|---|
+| [grill-me](skills/grill-me/SKILL.md) | Interview the user relentlessly about a plan until every decision branch is resolved. | Kimi CLI · Claude · OpenCode |
+| [writing-plans](skills/writing-plans/SKILL.md) | Turn a spec into a comprehensive, bite-sized implementation plan for zero-context engineers. | Kimi CLI · Claude · OpenCode |
+
+### Engine Plugins
+
+| Plugin | Purpose | Source |
+|---|---|---|
+| [superpowers](plugins/superpowers/README.md) | Complete workflow-skills engine: 14 skills, session hooks, multi-harness manifests (Kimi, Cursor, OpenCode, agents). Vendored snapshot. | `~/.kimi-code/plugins/managed/superpowers/` |
 
 ## Repository layout
 
@@ -36,6 +51,8 @@ octo-skills/
 ├── lib/
 │   └── deploy.js        # Symlink skills into local CLI config dirs
 ├── package.json         # CLI manifest (`bin: octo-skills`)
+├── plugins/             # Vendored engine plugins (upstream snapshots)
+│   └── superpowers/     # superpowers plugin snapshot + localized README
 ├── test/
 │   └── deploy.test.js   # Node test-runner suite for deploy logic
 └── templates/
