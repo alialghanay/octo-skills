@@ -1,0 +1,15 @@
+{
+  "name": "octo-skills",
+  "version": "0.1.0",
+  "description": "Modular, cross-platform AI skills, prompts, and automation scripts",
+  "license": "MIT",
+  "bin": {
+    "octo-skills": "bin/cli.js"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
