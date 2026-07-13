@@ -6,10 +6,11 @@ Modular, cross-platform AI skills, prompts, and automation scripts — one repo 
 
 ```bash
 git clone https://github.com/alialghanay/octo-skills.git ~/repo/octo-skills
-~/repo/octo-skills/scripts/deploy.sh
+cd ~/repo/octo-skills && npm link
+octo-skills deploy
 ```
 
-`deploy.sh` symlinks every skill in `skills/` into the supported CLI config directories (backing up any existing real directory to `<name>.bak`).
+`octo-skills deploy` symlinks every skill in `skills/` into the supported CLI config directories (backing up any existing real directory to `<name>.bak`). Once published or referenced by git URL, `npx octo-skills deploy` / `npx github:alialghanay/octo-skills deploy` runs the same command with no install step.
 
 ## Skills catalog
 
@@ -30,8 +31,13 @@ octo-skills/
 │   └── <skill-name>/
 │       ├── SKILL.md     # Skill card (YAML frontmatter + instructions)
 │       └── ...          # Optional references/, scripts/, examples/
-├── scripts/
-│   └── deploy.sh        # Symlink skills into local CLI config dirs
+├── bin/
+│   └── cli.js           # `octo-skills` CLI entry point
+├── lib/
+│   └── deploy.js        # Symlink skills into local CLI config dirs
+├── package.json         # CLI manifest (`bin: octo-skills`)
+├── test/
+│   └── deploy.test.js   # Node test-runner suite for deploy logic
 └── templates/
     └── SKILL.template.md  # Boilerplate for authoring new skills
 ```
@@ -40,7 +46,7 @@ octo-skills/
 
 1. `cp templates/SKILL.template.md skills/<skill-name>/SKILL.md`
 2. Fill in the frontmatter (`name`, `description`) and the body.
-3. `scripts/deploy.sh` to link it into your local CLIs.
+3. `octo-skills deploy` to link it into your local CLIs.
 4. Commit and push.
 
 See `AGENTS.md` for per-platform format and versioning details.

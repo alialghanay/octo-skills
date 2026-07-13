@@ -15,7 +15,8 @@ Environment contract for the `octo-skills` repository: the target CLIs, their ve
 
 ## System requirements
 
-- POSIX shell (`bash`); all scripts are `#!/usr/bin/env bash` with `set -euo pipefail`.
+- Node.js >= 18 (verified locally: v26.0.0) — required for the octo-skills CLI.
+- bash only for ad-hoc commands; deployment logic is Node-native (bin/cli.js), no shell dependencies.
 - `git` for version control; `gh` (authenticated) only for the initial repo creation/push.
 - No other dependencies — skills are plain Markdown.
 
@@ -38,11 +39,11 @@ Environment contract for the `octo-skills` repository: the target CLIs, their ve
 
 - **Config root:** `~/.config/opencode/` (exists locally; no skill directory present yet).
 - **Expected skills directory:** `~/.config/opencode/skill/<skill-name>/SKILL.md` per upstream OpenCode docs (Claude-compatible skill format).
-- **Status:** verify against the installed build before deploying skills there; `deploy.sh` does not target OpenCode until confirmed.
+- **Status:** verify against the installed build before deploying skills there; `bin/cli.js` does not target OpenCode until confirmed.
 
 ## Repository conventions
 
 - One folder per skill under `skills/`, named exactly as the skill's `name` frontmatter field.
-- The repo is the **source of truth**; local CLI configs contain symlinks created by `scripts/deploy.sh`, never independent copies.
+- The repo is the **source of truth**; local CLI configs contain symlinks created by `octo-skills deploy` (`bin/cli.js`), never independent copies.
 - Keep skills platform-neutral: no CLI-specific tool names in skill bodies unless the skill is explicitly scoped to one platform.
-- `deploy.sh` backs up any pre-existing real directory to `<name>.bak` before linking; it never deletes data.
+- `octo-skills deploy` backs up any pre-existing real directory to `<name>.bak` before linking; it never deletes data.
