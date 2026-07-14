@@ -97,11 +97,40 @@ Choose the depth tier from repo signals, then state the decision in one line in 
 
 When a view is below its tier's threshold, still run its discovery checklist and record the result in the applicability table. Do not invent content to fill caps.
 
+## Optional multi-agent mode (Large systems only)
+
+For **Large** repositories, you MAY offer a multi-agent run if the execution environment supports agent dispatch (e.g., Kimi CLI with the `superpowers` plugin and `superpowers:subagent-driven-development`). The default is always single-agent; only switch to multi-agent when both conditions are true and the user explicitly agrees.
+
+If offered and accepted:
+
+1. Dispatch five view specialists in parallel:
+   - **Logical-view agent** — produces `docs/ARCHITECTURE/logical-view.md`.
+   - **Development-view agent** — produces `docs/ARCHITECTURE/development-view.md`.
+   - **Process-view agent** — produces `docs/ARCHITECTURE/process-view.md`.
+   - **Physical-view agent** — produces `docs/ARCHITECTURE/physical-view.md`.
+   - **Scenarios agent (coordinator)** — receives the four view drafts, validates cross-view consistency, produces `docs/SCENARIOS/README.md`, and flags gaps or contradictions back to the other agents.
+
+2. Give each specialist:
+   - The repo root path.
+   - The depth tier and applicable caps.
+   - This skill's per-view instructions for their assigned view.
+   - The unified evidence-tag convention and the prohibition on `[TODO`, `[?`, `[FIXME`.
+   - A request to read existing docs if refreshing and to honor `<!-- HAND_EDITED -->` blocks.
+
+3. The Scenarios agent acts as coordinator:
+   - Read the four view outputs.
+   - Confirm that every scenario it documents is supported by at least one of the other views (or mark it `[UNVERIFIED]`).
+   - Identify contradictions (e.g., a deployable in Physical not listed in Development, a runtime unit in Process with no logical abstraction) and request clarifications from the relevant view agent.
+   - Produce the final `docs/SCENARIOS/README.md` and a cross-view consistency note in the hub.
+
+4. If agent dispatch is unavailable, the user declines, or any specialist reports `BLOCKED`/`NEEDS_CONTEXT`, fall back immediately to the single-agent workflow below.
+
 ## Workflow
 
-1. **Detect scope and depth**
+1. **Detect scope and depth, then choose execution mode**
    - Count source files, identify module/package boundaries from manifests and directory structure, and count deploy targets.
    - Announce the chosen tier in the hub in one line.
+   - If the tier is **Large** and agent dispatch is available, offer the optional multi-agent mode. If the user accepts, dispatch the five specialists described above. Otherwise, continue single-agent.
    - Detect the dominant runtime framework from source files only if it helps explain observed patterns; never use framework identity to select a template.
 
 2. **Explore the codebase**
